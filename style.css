@@ -1,0 +1,209 @@
+:root {
+    --bg-dark: #0a0c10;
+    --panel-bg: #2a2f35;
+    --screen-bg: #1a1d21;
+    --neon-cyan: #00f2ff;
+    --neon-red: #ff2d55;
+}
+
+body {
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    user-select: none;
+}
+
+.calculator {
+    position: relative;
+    width: 340px;
+    background-color: var(--panel-bg);
+    padding: 30px;
+    border-radius: 30px;
+    border-bottom: 4px solid #1a1d21;
+    border-right: 4px solid #1a1d21;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+        0 10px 20px rgba(0, 242, 255, 0.1);
+}
+
+/* Carbon Fiber Texture */
+.calculator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    pointer-events: none;
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    border-radius: 30px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.screws {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #1a1d21;
+    border-radius: 50%;
+}
+
+.mini-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.mini-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border: 2px solid;
+    border-radius: 6px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+.mini-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 242, 255, 0.3);
+}
+
+.mini-btn:active {
+    transform: translateY(1px);
+}
+
+.btn-cyan {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.btn-red {
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+    text-shadow: 0 0 5px var(--neon-red);
+}
+
+.screen {
+    height: 85px;
+    background: var(--screen-bg);
+    border: 3px solid var(--neon-cyan);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 20px;
+    margin-bottom: 25px;
+    color: var(--neon-cyan);
+    font-size: 2.5rem;
+    text-shadow: 0 0 15px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+    overflow: hidden;
+    word-wrap: break-word;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+.bracket {
+    position: absolute;
+    width: 10px;
+    height: 120px;
+    background: #3a4149;
+    top: 55%;
+    transform: translateY(-50%);
+}
+
+.bracket-left {
+    left: -10px;
+    border-radius: 5px 0 0 5px;
+}
+
+.bracket-right {
+    right: -10px;
+    border-radius: 0 5px 5px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.btn {
+    background: linear-gradient(145deg, #2d343b, #252a30);
+    border: 2px solid;
+    border-radius: 14px;
+    height: 60px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4),
+        0 4px 15px rgba(0, 242, 255, 0.3);
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Number buttons - Cyan theme */
+.btn-num {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.btn-num:hover {
+    background: linear-gradient(145deg, #2d343b, #1f3d42);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(0, 242, 255, 0.4);
+}
+
+/* Operator buttons - Styled differently for distinction */
+.btn-op {
+    border-color: #ff9500;
+    color: #ff9500;
+    text-shadow: 0 0 8px #ff9500;
+    font-size: 1.5rem;
+}
+
+.btn-op:hover {
+    background: linear-gradient(145deg, #2d343b, #3d2f1f);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(255, 149, 0, 0.4);
+}
+
+/* Equals button - Special highlight */
+.btn-equals {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    background: linear-gradient(145deg, #1a4a4f, #0f2e31);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    font-size: 1.8rem;
+}
+
+.btn-equals:hover {
+    background: linear-gradient(145deg, #1f5c62, #134044);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(0, 242, 255, 0.6);
+}
